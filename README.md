@@ -41,7 +41,7 @@ Si usa sempre una **versione con tag** (`v0.1.0`, …), mai `main`: un cambio di
   Si importa `home-ui/css`, `home-ui/tema`, `home-ui/grafici`, `home-ui/formato`, `home-ui/react`.
 - **App senza Node (Python, HTML statico):** copiare le cartelle `css/` e `js/` della versione tra i file statici dell'app, per esempio in `static/home-ui/`, e collegarle come nella sezione 2. Le cartelle vanno copiate intere: il CSS principale carica gli altri file con percorsi relativi.
 
-> Il repository è privato: chi installa o copia una versione deve poter leggere da GitHub. Come lo fa il server si decide nell'app che importa home-ui, senza mettere chiavi nei repository.
+> Il repository è pubblico: installare o copiare una versione non richiede credenziali. Indicare sempre un tag, mai `main`.
 
 ## 2. Pagina HTML
 
