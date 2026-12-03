@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  Language: it
+  All artifacts must be written in it.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Progetto: home-ui, l'interfaccia comune delle applicazioni del server di casa (home-control, buste-paga, pagina d'ingresso di server-casa).
+  Nasce dallo stile di home-control (palette "Notte blu", tema scuro/chiaro/automatico, guscio con barra delle aree, schede, colori di stato).
+  Forma: il cuore è CSS puro (token, base, guscio, componenti come classi) usabile da qualunque app, anche senza Node né React (buste-paga è Python con pagine HTML).
+  Sopra c'è uno strato React opzionale (componenti e icone) per le app React come home-control.
+  Regole: testi, commenti e documentazione in italiano; nessun colore scritto a mano fuori dai token; stati mai indicati solo dal colore; contrasto WCAG AA verificato dai test;
+  rispetto di prefers-reduced-motion. Le parti specifiche di una sola app (robot, mappa di casa, linea VDSL...) restano nell'app.
+  Flusso: change OpenSpec prima di implementare, un branch per argomento, merge diretto su main; le app si aggiornano a una versione con tag.
