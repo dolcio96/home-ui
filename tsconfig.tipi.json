@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "./js",
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": [],
+  "files": ["js/tema.js", "js/formato.js", "js/grafici.js"]
+}

@@ -1,6 +1,6 @@
 {
   "name": "home-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Interfaccia comune delle app del server di casa: colori, temi, guscio, componenti e grafici",
   "type": "module",
   "private": true,
@@ -14,10 +14,19 @@
       "default": "./css/home-ui.css"
     },
     "./css/*": "./css/*",
-    "./tema": "./js/tema.js",
+    "./tema": {
+      "types": "./js/tema.d.ts",
+      "default": "./js/tema.js"
+    },
     "./tema-iniziale": "./js/tema-iniziale.js",
-    "./grafici": "./js/grafici.js",
-    "./formato": "./js/formato.js",
+    "./grafici": {
+      "types": "./js/grafici.d.ts",
+      "default": "./js/grafici.js"
+    },
+    "./formato": {
+      "types": "./js/formato.d.ts",
+      "default": "./js/formato.js"
+    },
     "./react": "./react/index.ts",
     "./react/*": "./react/*"
   },
@@ -30,8 +39,9 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "anteprima": "node scripts/anteprima.ts"
+    "typecheck": "tsc --noEmit && node scripts/tipi.ts --verifica",
+    "anteprima": "node scripts/anteprima.ts",
+    "tipi": "node scripts/tipi.ts"
   },
   "peerDependencies": {
     "react": ">=19"

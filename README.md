@@ -35,11 +35,11 @@ Si usa sempre una **versione con tag** (`v0.1.0`, …), mai `main`: un cambio di
 - **App Node (React, Vite):**
 
   ```sh
-  npm install github:dolcio96/home-ui#v0.1.0
+  npm install github:dolcio96/home-ui#v0.1.1
   ```
 
-  Si importa `home-ui/css`, `home-ui/tema`, `home-ui/grafici`, `home-ui/formato`, `home-ui/react`.
-- **App senza Node (Python, HTML statico):** copiare le cartelle `css/` e `js/` della versione tra i file statici dell'app, per esempio in `static/home-ui/`, e collegarle come nella sezione 2. Le cartelle vanno copiate intere: il CSS principale carica gli altri file con percorsi relativi.
+  Si importa `home-ui/css`, `home-ui/tema`, `home-ui/grafici`, `home-ui/formato`, `home-ui/react`. Con TypeScript non serve nessuna impostazione speciale: i moduli di `js/` hanno accanto i loro file di tipi (`.d.ts`), validi anche con `strict` e senza `allowJs`.
+- **App senza Node (Python, HTML statico):** copiare le cartelle `css/` e `js/` della versione (i file `.d.ts` servono solo a TypeScript e si possono lasciare fuori) tra i file statici dell'app, per esempio in `static/home-ui/`, e collegarle come nella sezione 2. Le cartelle vanno copiate intere: il CSS principale carica gli altri file con percorsi relativi.
 
 > Il repository è pubblico: installare o copiare una versione non richiede credenziali. Indicare sempre un tag, mai `main`.
 
@@ -383,7 +383,8 @@ export default defineConfig({ optimizeDeps: { exclude: ['home-ui'] } });
 npm install
 npm test            # contrasto, token, tema, grafici, formato, anteprima
 npm run lint
-npm run typecheck
+npm run typecheck   # tsc, più il controllo che js/*.d.ts sia aggiornato
+npm run tipi        # rigenera js/*.d.ts dai commenti JSDoc dopo aver cambiato js/
 npm run anteprima   # pagina di prova su http://127.0.0.1:5180/demo/
 ```
 

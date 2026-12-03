@@ -2,6 +2,12 @@
 
 Versioni con tag `vX.Y.Z`. Finché la prima cifra è 0, la cifra centrale cresce quando si toglie o si rinomina qualcosa: ogni voce dice come adeguarsi. L'ultima cifra cresce per correzioni e aggiunte che non rompono nulla.
 
+## v0.1.1: tipi per TypeScript
+
+- I moduli senza React hanno accanto i loro file di tipi, generati dai commenti JSDoc: `js/tema.d.ts`, `js/formato.d.ts`, `js/grafici.d.ts`. Con la v0.1.0 un'app TypeScript con `strict` (home-control) si fermava con TS7016 importando `home-ui/react`, `home-ui/formato` o `home-ui/grafici`.
+- `npm run typecheck` controlla anche che i tipi siano aggiornati; `npm run tipi` li rigenera.
+- Chi copia `css/` e `js/` in un sito statico può lasciare fuori i `.d.ts`.
+
 ## v0.1.0: prima versione
 
 Contenuto preso dallo stile di home-control e reso indipendente dall'app.
