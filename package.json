@@ -1,0 +1,58 @@
+{
+  "name": "home-ui",
+  "version": "0.1.0",
+  "description": "Interfaccia comune delle app del server di casa: colori, temi, guscio, componenti e grafici",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dolcio96/home-ui.git"
+  },
+  "exports": {
+    "./css": {
+      "types": "./css/home-ui.d.ts",
+      "default": "./css/home-ui.css"
+    },
+    "./css/*": "./css/*",
+    "./tema": "./js/tema.js",
+    "./tema-iniziale": "./js/tema-iniziale.js",
+    "./grafici": "./js/grafici.js",
+    "./formato": "./js/formato.js",
+    "./react": "./react/index.ts",
+    "./react/*": "./react/*"
+  },
+  "files": [
+    "css",
+    "js",
+    "react",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "anteprima": "node scripts/anteprima.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "react": "^19.3.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

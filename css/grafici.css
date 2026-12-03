@@ -1,0 +1,91 @@
+/*
+ * home-ui · grafici SVG: assi, griglia, linee, barre, legenda, tooltip, tabella dei dati,
+ * mini-grafico, andamento, quadrante, barre di uptime.
+ * Una serie usa l'accento; più serie usano --serie-1 … --serie-6 tramite le classi .serie-N
+ * (ordine fisso, mai ciclato). I colori di stato servono solo per eventi di stato (bande, uptime).
+ */
+
+.serie-1 { --colore-serie: var(--serie-1); }
+.serie-2 { --colore-serie: var(--serie-2); }
+.serie-3 { --colore-serie: var(--serie-3); }
+.serie-4 { --colore-serie: var(--serie-4); }
+.serie-5 { --colore-serie: var(--serie-5); }
+.serie-6 { --colore-serie: var(--serie-6); }
+
+/* ------------------------------------------------------------------ Grafico */
+.grafico { position: relative; width: 100%; overflow: hidden; --colore-banda: var(--danger); }
+.grafico svg { display: block; touch-action: pan-y; }
+.griglia-linea { stroke: var(--griglia); stroke-width: 1; }
+.asse { stroke: var(--asse); stroke-width: 1; }
+.etichetta-asse { fill: var(--muto); font-size: 11px; font-variant-numeric: tabular-nums; }
+.grafico-linea { fill: none; stroke: var(--colore-serie, var(--accento)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-punto { fill: var(--colore-serie, var(--accento)); stroke: var(--superficie); stroke-width: 2; }
+/* Barre: lo stacco di 2px nel colore della superficie separa segmenti e barre vicine */
+.grafico-barra { fill: var(--colore-serie, var(--accento)); stroke: var(--superficie); stroke-width: 2; paint-order: stroke; }
+.grafico-barra:hover { opacity: 0.85; }
+.mirino { stroke: var(--muto); stroke-width: 1; stroke-dasharray: 3 3; }
+.grafico-banda { fill: var(--colore-banda); fill-opacity: 0.25; }
+.buco-fondo { fill: var(--superficie); }
+.buco-righe { stroke: var(--asse); stroke-width: 2; }
+
+/* Legenda: il colore accanto al nome, il testo resta nei colori del testo */
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8125rem; color: var(--testo-2); margin-bottom: 6px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.campione { display: inline-block; width: 14px; height: 10px; border-radius: 2px; background: var(--colore-serie, var(--accento)); }
+.campione-banda { background: color-mix(in srgb, var(--colore-banda, var(--danger)) 35%, transparent); border: 1px solid var(--colore-banda, var(--danger)); }
+.campione-buco { background: repeating-linear-gradient(45deg, var(--asse) 0 2px, var(--superficie) 2px 5px); border: 1px solid var(--asse); }
+
+.tooltip {
+  position: absolute; top: 28px; width: 180px;
+  background: var(--superficie-2); border: 1px solid var(--bordo); border-radius: 8px;
+  padding: 6px 8px; font-size: 0.8125rem; box-shadow: var(--ombra); pointer-events: none;
+}
+
+/* Tabella dei dati sotto il grafico, apribile */
+.tabella-dati { margin-top: 8px; font-size: 0.875rem; }
+.tabella-dati summary { cursor: pointer; color: var(--testo-2); }
+.scorri { max-height: 300px; overflow: auto; }
+.tabella-dati table { border-collapse: collapse; width: 100%; }
+.tabella-dati th, .tabella-dati td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--bordo); }
+.tabella-dati td.numero { text-align: right; }
+
+/* ------------------------------------------------------------------ Mini-grafico e andamento */
+.minigrafico { margin-top: 14px; }
+.minigrafico svg { display: block; width: 100%; height: 44px; }
+.minigrafico-linea { fill: none; stroke: var(--accento); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.minigrafico-area { fill: var(--accento-tenue); stroke: none; }
+.minigrafico-didascalia { display: flex; justify-content: space-between; color: var(--muto); font-size: 0.75rem; }
+
+/* Andamento: usa il colore del testo circostante (currentColor), di solito l'area */
+.andamento { display: block; width: 100%; height: 34px; color: var(--colore-area, var(--accento)); }
+
+/* ------------------------------------------------------------------ Quadrante */
+.quadrante-scheda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.quadrante { width: 180px; max-width: 100%; flex: none; }
+.quadrante svg { display: block; width: 100%; height: auto; }
+.quadrante-fondo { stroke: var(--superficie-2); }
+.quadrante-valore { stroke: var(--accento); transition: stroke-dashoffset 0.6s ease; }
+.quadrante-tacca { stroke: var(--asse); }
+.quadrante-numero { fill: var(--testo); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.quadrante-unita { fill: var(--testo-2); font-size: 12px; }
+.quadrante-scala { fill: var(--muto); font-size: 10px; }
+.quadrante-info { flex: 1 1 140px; min-width: 0; }
+
+/* ------------------------------------------------------------------ Barre di uptime */
+.uptime { display: grid; gap: 12px; }
+.uptime-riga { min-width: 0; }
+.uptime-testa { display: flex; justify-content: space-between; gap: 8px; font-size: 0.875rem; margin-bottom: 5px; }
+.uptime-nome { font-weight: 600; overflow-wrap: anywhere; }
+.uptime-percentuale { color: var(--success-text); font-weight: 600; }
+.uptime-percentuale--bassa { color: var(--warning-text); }
+.uptime-barre { display: grid; grid-template-columns: repeat(var(--uptime-barre, 48), minmax(0, 1fr)); gap: 2px; height: 26px; }
+.uptime-barra { display: block; border-radius: 2px; min-width: 0; transition: transform 0.15s; }
+.uptime-barra:hover { transform: scaleY(1.15); }
+.uptime-barra--ok { background: var(--success); }
+.uptime-barra--disturbo { background: var(--warning); }
+.uptime-barra--giu { background: var(--danger); }
+.uptime-barra--nessun-dato { background: var(--superficie-2); outline: 1px dashed var(--bordo); outline-offset: -1px; }
+.uptime-scala { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; font-size: 0.75rem; }
+.uptime-legenda { display: inline-flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; }
+.uptime-legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-left: 4px; }
+@media (max-width: 560px) { .uptime-barre { gap: 1px; height: 22px; } .uptime-legenda { order: 3; width: 100%; } }

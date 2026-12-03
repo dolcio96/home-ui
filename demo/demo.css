@@ -1,0 +1,10 @@
+/* Solo per la pagina di prova: riquadri dei due temi e campioni di colore. */
+.demo-temi { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.demo-tema { background: var(--pagina); color: var(--testo); border: 1px solid var(--bordo); border-radius: 14px; padding: 16px; }
+.demo-tema h2 { margin-bottom: 12px; }
+.demo-gruppo { margin: 0 0 14px; }
+.demo-gruppo h3 { margin: 0 0 6px; font-size: 0.8125rem; color: var(--testo-2); font-weight: 600; }
+.demo-campioni { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+.demo-campione { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; min-width: 0; }
+.demo-campione i { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--bordo); }
+.demo-campione span { overflow-wrap: anywhere; color: var(--testo-2); }

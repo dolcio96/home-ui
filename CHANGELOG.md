@@ -1,0 +1,40 @@
+# Registro delle modifiche
+
+Versioni con tag `vX.Y.Z`. Finché la prima cifra è 0, la cifra centrale cresce quando si toglie o si rinomina qualcosa: ogni voce dice come adeguarsi. L'ultima cifra cresce per correzioni e aggiunte che non rompono nulla.
+
+## v0.1.0: prima versione
+
+Contenuto preso dallo stile di home-control e reso indipendente dall'app.
+
+### Contenuto
+
+- **CSS** (`css/home-ui.css`): token dei colori nei due temi, stile di base, guscio dell'app, componenti e grafici SVG.
+- **Tema senza React** (`js/tema-iniziale.js`, `js/tema.js`): scuro / chiaro / automatico, ricordato nel browser, senza lampo e compatibile con `script-src 'self'`.
+- **Grafici** (`js/grafici.js`): colori correnti per librerie come Chart.js e avviso al cambio di tema; palette `--serie-1` … `--serie-6`.
+- **Formato** (`js/formato.js`): date, ore, durate e numeri in italiano.
+- **React** (`react/`): `Guscio`, `SchedeSezione`, `PulsanteTema`, `useTema`, `Stato`, `Scheda`, `Caricamento`, `StatusDot`, `StatusBadge`, `Alert`, `ElencoComprimibile`, `GraficoTemporale`, `Andamento`, `Quadrante`, `BarreUptime` e 19 icone.
+- **Pagina di prova** (`demo/`, `npm run anteprima`).
+
+### Differenze rispetto a home-control
+
+Da tenere presenti quando home-control passerà a home-ui:
+
+| Cosa | home-control | home-ui | Perché |
+| --- | --- | --- | --- |
+| `--muto`, tema chiaro | `#6b778a` | `#5f6b7e` | contrasto 4,18 → 4,98 sulla pagina |
+| `--on-success`, tutti e due i temi | `#ffffff` | `#03200f` | il simbolo bianco sul verde non arrivava a 4,5:1 (3,30 chiaro, 2,28 scuro) |
+| `--on-danger`, tema scuro | `#ffffff` | `#1f0606` | 3,76 → 5,13 |
+| classi del grafico temporale | `linea-latenza`, `punto-latenza`, `banda-interruzione`, `campione-interruzione` | `grafico-linea`, `grafico-punto`, `grafico-banda`, `campione-banda` | il grafico non è più solo della latenza |
+| `Quadrante` | `valoreMs` | `valore`, `massimo`, `unita`, `etichetta`, `tacche` | quadrante generico |
+| `UptimeBarre` | carica i dati da sé | `BarreUptime` riceve `righe` e `passoMs` | il caricamento resta all'app |
+| `GraficoTemporale` | testo fisso "servizio fermo o PC spento" | prop `motivoBuchi` | testo dell'app |
+| chiave del tema | `home-control-tema` | `home-ui-tema` (la vecchia è ancora letta) | una chiave per tutte le app |
+| `--stanza-*` (mappa di casa) | presenti | assenti | restano in home-control |
+
+### Aggiunte rispetto a home-control
+
+- Stato **attesa** (`--attesa-bg`, `--attesa-text`, `--attesa-border`), con le varianti `status-dot--attesa`, `status-badge--attesa`, `alert--attesa`, `pillola-attesa` e `pillola-stato--attesa`.
+- Area **documenti** (`--area-documenti`: `#a84d0a` chiaro, più scuro di quello della pagina d'ingresso per arrivare a 4,5:1 sulla superficie secondaria, e `#fbbf24` scuro).
+- Palette delle **serie** dei grafici, validata per contrasto e daltonismo.
+- Classi `.grafico-barra` e `.serie-1` … `.serie-6`.
+- Lo stile di base copre anche `input`, `select` e `textarea`, fuori da caselle di spunta e pulsanti di scelta.

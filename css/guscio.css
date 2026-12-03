@@ -1,0 +1,106 @@
+/*
+ * home-ui · guscio dell'app: barra delle aree (laterale su schermi larghi, in basso sul telefono),
+ * colonna con testata e contenuto, schede di sezione.
+ *
+ * <div class="guscio" data-area="rete">
+ *   <nav class="barra-aree">…</nav>
+ *   <div class="colonna"><header class="testata">…</header><main class="contenuto">…</main></div>
+ * </div>
+ */
+
+.guscio { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.colonna { min-width: 0; }
+
+.barra-aree {
+  position: sticky; top: 0; height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 16px 12px; padding-left: max(12px, env(safe-area-inset-left));
+  border-right: 1px solid var(--bordo);
+  background: color-mix(in srgb, var(--superficie) 70%, var(--pagina));
+}
+.barra-aree ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.barra-aree a[data-area] {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  color: var(--testo-2); text-decoration: none; font-weight: 500; position: relative;
+}
+.barra-aree a[data-area] .icona { color: var(--colore-area); opacity: 0.85; }
+.barra-aree a[data-area]:hover { background: var(--superficie-2); color: var(--testo); }
+.barra-aree a[aria-current='page'] {
+  color: var(--testo); font-weight: 650;
+  background: color-mix(in srgb, var(--colore-area) 14%, transparent);
+}
+.barra-aree a[aria-current='page'] .icona { opacity: 1; }
+.barra-aree a[aria-current='page']::before {
+  content: ''; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--colore-area);
+}
+
+.marchio { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--testo); text-decoration: none; letter-spacing: -0.01em; }
+.marchio img, .marchio svg { width: 30px; height: 30px; }
+.marchio--barra { padding: 4px 8px; font-size: 1.0625rem; }
+.marchio--testata { display: none; }
+
+.testata {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 24px; padding-top: max(10px, env(safe-area-inset-top));
+  padding-right: max(24px, env(safe-area-inset-right));
+  background: color-mix(in srgb, var(--pagina) 82%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bordo);
+}
+
+/* Pulsante del tema: mostra solo l'icona del tema attuale (data-tema="scuro" | "chiaro" | "auto"). */
+.cambia-tema { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.cambia-tema [data-tema-icona] { display: none; }
+.cambia-tema[data-tema='scuro'] [data-tema-icona='scuro'],
+.cambia-tema[data-tema='chiaro'] [data-tema-icona='chiaro'],
+.cambia-tema[data-tema='auto'] [data-tema-icona='auto'] { display: block; }
+
+.contenuto { max-width: 1180px; margin: 0 auto; padding: 24px 24px 56px; }
+
+/* Dentro le pagine l'accento diventa il colore dell'area aperta (link, selezioni, icone, grafici).
+   I colori di stato restano invariati. */
+.contenuto {
+  --accento: var(--colore-area, var(--area-home));
+  --accento-tenue: color-mix(in srgb, var(--colore-area, var(--area-home)) 14%, transparent);
+}
+
+/* Titolo della pagina con la stanghetta del colore dell'area */
+.contenuto h1 { display: flex; align-items: center; gap: 10px; }
+.contenuto h1::before { content: ''; width: 4px; height: 1.1em; border-radius: 2px; background: var(--colore-area, var(--accento)); }
+
+/* Titolo dell'area e schede delle sue pagine */
+.sezione-testa {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 16px;
+}
+.sezione-testa h1 { margin: 0; display: inline-flex; }
+.schede { display: flex; flex-wrap: wrap; gap: 2px; background: var(--superficie-2); padding: 3px; border-radius: 10px; }
+.schede a { padding: 6px 12px; border-radius: 8px; color: var(--testo-2); text-decoration: none; font-size: 0.9375rem; }
+.schede a:hover { color: var(--testo); }
+.schede a[aria-current='page'] { background: var(--superficie); color: var(--testo); font-weight: 600; box-shadow: var(--ombra); }
+
+/* Telefono: aree in una barra fissa in basso, sopra la barra di sistema */
+@media (max-width: 760px) {
+  .guscio { display: block; }
+  .barra-aree {
+    position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; height: auto;
+    flex-direction: row; padding: 6px 8px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+    border-right: 0; border-top: 1px solid var(--bordo);
+    background: color-mix(in srgb, var(--superficie) 88%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .marchio--barra { display: none; }
+  .barra-aree ul { flex-direction: row; flex: 1; justify-content: space-around; gap: 0; }
+  .barra-aree li { flex: 1; }
+  .barra-aree a[data-area] { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 0.6875rem; justify-content: center; }
+  .barra-aree a[aria-current='page']::before { left: 30%; right: 30%; top: -7px; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
+  .marchio--testata { display: inline-flex; }
+  .marchio--testata span { display: none; }
+  .testata { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .testo-tema, .pillola-stato-quando { display: none; }
+  .contenuto { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}

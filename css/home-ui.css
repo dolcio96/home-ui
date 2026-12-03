@@ -1,0 +1,10 @@
+/*
+ * home-ui · file principale. Collegare solo questo:
+ *   <link rel="stylesheet" href="…/home-ui/css/home-ui.css">
+ * Gli altri file si caricano da qui con percorsi relativi: la cartella css/ va copiata intera.
+ */
+@import url('./token.css');
+@import url('./base.css');
+@import url('./guscio.css');
+@import url('./componenti.css');
+@import url('./grafici.css');

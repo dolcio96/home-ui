@@ -1,0 +1,180 @@
+/*
+ * home-ui · token dei colori, palette "Notte blu" (da Home Control).
+ *
+ * Tema chiaro su :root (e su qualunque elemento con data-theme="light").
+ * Tema scuro con data-theme="dark" (anche su un singolo elemento, es. la pagina di prova)
+ * oppure, se data-theme non è impostato su <html>, seguendo prefers-color-scheme: dark.
+ * I due blocchi scuri devono restare identici: lo verifica test/token.test.ts.
+ *
+ * Colori di stato: per success / warning / danger
+ *   --X          colore pieno (pallini, badge pieni, grafici)
+ *   --X-bg       sfondo tenue (banner, card di avviso)
+ *   --X-text     testo sopra lo sfondo tenue
+ *   --X-border   bordo di banner e card
+ *   --on-X       testo sopra il colore pieno
+ * attesa (neutro, "in attesa / sconosciuto") ha solo -bg, -text, -border.
+ *
+ * Colori delle aree: solo icone, voce attiva, titoli e accento dentro l'area, mai per gli stati.
+ * Colori delle serie: grafici con più serie, lontani dai colori di stato; ordine fisso, mai ciclato.
+ */
+:root,
+[data-theme='light'] {
+  --pagina: #f3f6fa;
+  --superficie: #ffffff;
+  --superficie-2: #eef2f8;
+  --bordo: #dde4ee;
+  --testo: #0f1724;
+  --testo-2: #4a5568;
+  --muto: #5f6b7e;
+  --griglia: #e7ecf3;
+  --asse: #c5cfdc;
+  --accento: #0e7490;
+  --accento-tenue: rgb(14 116 144 / 0.1);
+  --su-accento: #ffffff;
+  --ombra: 0 1px 2px rgb(15 23 36 / 0.06), 0 4px 16px rgb(15 23 36 / 0.05);
+
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --success-text: #14532d;
+  --success-border: #86efac;
+  --warning: #f59e0b;
+  --warning-bg: #fef3c7;
+  --warning-text: #78350f;
+  --warning-border: #fcd34d;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --danger-text: #7f1d1d;
+  --danger-border: #fca5a5;
+  --on-success: #03200f;
+  --on-warning: #451a03;
+  --on-danger: #ffffff;
+  --attesa-bg: #eef2f8;
+  --attesa-text: #4a5568;
+  --attesa-border: #dde4ee;
+
+  --area-home: #0e7490;
+  --area-rete: #0f766e;
+  --area-server: #6d28d9;
+  --area-domotica: #c2410c;
+  --area-documenti: #a84d0a;
+  /* Serie dei grafici: ordine fisso, validato (contrasto, daltonismo) */
+  --serie-1: #0891b2;
+  --serie-2: #a21caf;
+  --serie-3: #4d7c0f;
+  --serie-4: #2563eb;
+  --serie-5: #db2777;
+  --serie-6: #7c3aed;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --pagina: #080b11;
+    --superficie: #10161f;
+    --superficie-2: #18212d;
+    --bordo: #232d3d;
+    --testo: #e8edf5;
+    --testo-2: #a3b0c4;
+    --muto: #7c8aa0;
+    --griglia: #222c3d;
+    --asse: #34425a;
+    --accento: #22d3ee;
+    --accento-tenue: rgb(34 211 238 / 0.13);
+    --su-accento: #04131a;
+    --ombra: 0 1px 0 rgb(255 255 255 / 0.045) inset, 0 10px 30px rgb(0 0 0 / 0.35);
+
+    --success: #22c55e;
+    --success-bg: #052e16;
+    --success-text: #4ade80;
+    --success-border: #166534;
+    --warning: #fbbf24;
+    --warning-bg: #2a1a03;
+    --warning-text: #fbbf24;
+    --warning-border: #92400e;
+    --danger: #ef4444;
+    --danger-bg: #2d0a0a;
+    --danger-text: #f87171;
+    --danger-border: #991b1b;
+    --on-success: #03200f;
+    --on-warning: #451a03;
+    --on-danger: #1f0606;
+    --attesa-bg: #18212d;
+    --attesa-text: #a3b0c4;
+    --attesa-border: #232d3d;
+
+    --area-home: #22d3ee;
+    --area-rete: #2dd4bf;
+    --area-server: #a78bfa;
+    --area-domotica: #fb8a6e;
+    --area-documenti: #fbbf24;
+    /* Serie dei grafici: ordine fisso, validato (contrasto, daltonismo) */
+    --serie-1: #0891b2;
+    --serie-2: #d946ef;
+    --serie-3: #65a30d;
+    --serie-4: #3b82f6;
+    --serie-5: #ec4899;
+    --serie-6: #8b5cf6;
+    color-scheme: dark;
+  }
+}
+
+[data-theme='dark'] {
+  --pagina: #080b11;
+  --superficie: #10161f;
+  --superficie-2: #18212d;
+  --bordo: #232d3d;
+  --testo: #e8edf5;
+  --testo-2: #a3b0c4;
+  --muto: #7c8aa0;
+  --griglia: #222c3d;
+  --asse: #34425a;
+  --accento: #22d3ee;
+  --accento-tenue: rgb(34 211 238 / 0.13);
+  --su-accento: #04131a;
+  --ombra: 0 1px 0 rgb(255 255 255 / 0.045) inset, 0 10px 30px rgb(0 0 0 / 0.35);
+
+  --success: #22c55e;
+  --success-bg: #052e16;
+  --success-text: #4ade80;
+  --success-border: #166534;
+  --warning: #fbbf24;
+  --warning-bg: #2a1a03;
+  --warning-text: #fbbf24;
+  --warning-border: #92400e;
+  --danger: #ef4444;
+  --danger-bg: #2d0a0a;
+  --danger-text: #f87171;
+  --danger-border: #991b1b;
+  --on-success: #03200f;
+  --on-warning: #451a03;
+  --on-danger: #1f0606;
+  --attesa-bg: #18212d;
+  --attesa-text: #a3b0c4;
+  --attesa-border: #232d3d;
+
+  --area-home: #22d3ee;
+  --area-rete: #2dd4bf;
+  --area-server: #a78bfa;
+  --area-domotica: #fb8a6e;
+  --area-documenti: #fbbf24;
+  /* Serie dei grafici: ordine fisso, validato (contrasto, daltonismo) */
+  --serie-1: #0891b2;
+  --serie-2: #d946ef;
+  --serie-3: #65a30d;
+  --serie-4: #3b82f6;
+  --serie-5: #ec4899;
+  --serie-6: #8b5cf6;
+  color-scheme: dark;
+}
+
+:root {
+  --font-testo: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+
+/* Area aperta: il guscio (o qualunque contenitore) indica l'area con data-area. */
+[data-area='home'] { --colore-area: var(--area-home); }
+[data-area='rete'] { --colore-area: var(--area-rete); }
+[data-area='server'] { --colore-area: var(--area-server); }
+[data-area='domotica'] { --colore-area: var(--area-domotica); }
+[data-area='documenti'] { --colore-area: var(--area-documenti); }
