@@ -64,6 +64,8 @@
   --serie-4: #2563eb;
   --serie-5: #db2777;
   --serie-6: #7c3aed;
+  /* Giallo per categoria (luce, sole): fuori sequenza, vicino all'ambra di stato */
+  --serie-giallo: #a38000;
   color-scheme: light;
 }
 
@@ -114,6 +116,8 @@
     --serie-4: #3b82f6;
     --serie-5: #ec4899;
     --serie-6: #8b5cf6;
+    /* Giallo per categoria (luce, sole): fuori sequenza, vicino all'ambra di stato */
+    --serie-giallo: #facc15;
     color-scheme: dark;
   }
 }
@@ -164,6 +168,8 @@
   --serie-4: #3b82f6;
   --serie-5: #ec4899;
   --serie-6: #8b5cf6;
+  /* Giallo per categoria (luce, sole): fuori sequenza, vicino all'ambra di stato */
+  --serie-giallo: #facc15;
   color-scheme: dark;
 }
 

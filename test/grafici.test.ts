@@ -24,6 +24,7 @@ test('grafici: elementi del grafico dai token', () => {
   assert.equal(c.testo, chiaro['--muto']);
   assert.equal(c.tooltip.testo, chiaro['--testo']);
   assert.equal(c.stato.danger, chiaro['--danger']);
+  assert.equal(c.giallo, chiaro['--serie-giallo']);
 });
 
 test('grafici: errore chiaro se il CSS non è collegato', () => {

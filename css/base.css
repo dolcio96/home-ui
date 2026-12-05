@@ -51,7 +51,65 @@ input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), se
   color: var(--testo);
   max-width: 100%;
 }
-select { min-height: 36px; }
+/* Tendine: freccia propria nei colori del tema. Dove il browser lo permette (tendine
+   personalizzabili, Chrome ed Edge dalla 135) anche l'elenco aperto segue home-ui;
+   altrove resta l'elenco del sistema, nei colori del tema grazie a color-scheme. */
+select {
+  appearance: none;
+  min-height: 36px;
+  padding-right: 32px;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--testo-2) 50%),
+    linear-gradient(135deg, var(--testo-2) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select:hover:not(:disabled) { border-color: var(--testo-2); }
+select:disabled { opacity: 0.5; cursor: default; }
+
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 12px;
+    background-image: none;
+  }
+  select::picker-icon {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-left: auto;
+    border-right: 2px solid var(--testo-2);
+    border-bottom: 2px solid var(--testo-2);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.15s;
+  }
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+  ::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+    background: var(--superficie);
+    color: var(--testo);
+    box-shadow: var(--ombra);
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  select option:hover, select option:focus-visible { background: var(--superficie-2); outline: none; }
+  select option:checked { background: var(--accento-tenue); font-weight: 600; }
+  select option::checkmark { content: '✓'; order: 1; margin-left: auto; color: var(--accento); }
+}
 
 /* Focus visibile solo da tastiera */
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {

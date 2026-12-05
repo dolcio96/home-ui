@@ -4,6 +4,7 @@
 /**
  * @typedef {object} ColoriGrafici
  * @property {string[]} serie      sei colori in ordine fisso (mai ciclati)
+ * @property {string} giallo       giallo per categoria (luce, sole): fuori sequenza, non come serie qualsiasi
  * @property {string} accento      colore di un grafico a una sola serie
  * @property {string} griglia
  * @property {string} asse
@@ -28,6 +29,7 @@ export function coloriDaVariabili(leggi) {
   };
   return {
     serie: [1, 2, 3, 4, 5, 6].map((n) => v(`--serie-${n}`)),
+    giallo: v('--serie-giallo'),
     accento: v('--accento'),
     griglia: v('--griglia'),
     asse: v('--asse'),

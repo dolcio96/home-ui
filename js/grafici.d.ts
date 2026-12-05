@@ -2,6 +2,7 @@
 /**
  * @typedef {object} ColoriGrafici
  * @property {string[]} serie      sei colori in ordine fisso (mai ciclati)
+ * @property {string} giallo       giallo per categoria (luce, sole): fuori sequenza, non come serie qualsiasi
  * @property {string} accento      colore di un grafico a una sola serie
  * @property {string} griglia
  * @property {string} asse
@@ -36,6 +37,10 @@ export type ColoriGrafici = {
      * sei colori in ordine fisso (mai ciclati)
      */
     serie: string[];
+    /**
+     * giallo per categoria (luce, sole): fuori sequenza, non come serie qualsiasi
+     */
+    giallo: string;
     /**
      * colore di un grafico a una sola serie
      */
