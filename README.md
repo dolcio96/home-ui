@@ -257,6 +257,7 @@ Pulsanti (`button`, `.primario`, `button[type=submit]`) e campi (`input`, `selec
 | --- | --- |
 | `--accento` | grafici a una serie |
 | `--serie-1` … `--serie-6` | grafici con più serie, **in quest'ordine, mai ciclati**; lontani da verde, ambra e rosso di stato |
+| `--serie-giallo` (`.serie-giallo`, `coloriGrafici().giallo`) | solo per una categoria che il giallo lo richiede (luce, sole), fuori sequenza; è vicino all'ambra degli avvisi, quindi sempre con la sua etichetta |
 | `--griglia`, `--asse`, `--muto` | griglia, assi, testo degli assi |
 | `--superficie-2`, `--bordo`, `--testo` | tooltip |
 | `--success`, `--warning`, `--danger` | solo eventi di stato (interruzioni, uptime) |

@@ -48,7 +48,7 @@ const GRUPPI = {
   Base: ['--pagina', '--superficie', '--superficie-2', '--bordo', '--testo', '--testo-2', '--muto', '--accento'],
   Stato: ['--success', '--success-bg', '--warning', '--warning-bg', '--danger', '--danger-bg', '--attesa-bg', '--attesa-text'],
   Aree: ['--area-home', '--area-rete', '--area-server', '--area-domotica', '--area-documenti'],
-  Serie: ['--serie-1', '--serie-2', '--serie-3', '--serie-4', '--serie-5', '--serie-6'],
+  Serie: ['--serie-1', '--serie-2', '--serie-3', '--serie-4', '--serie-5', '--serie-6', '--serie-giallo'],
 };
 for (const contenitore of document.querySelectorAll('.demo-colori')) {
   for (const [titolo, nomi] of Object.entries(GRUPPI)) {

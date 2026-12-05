@@ -11,6 +11,7 @@
 .serie-4 { --colore-serie: var(--serie-4); }
 .serie-5 { --colore-serie: var(--serie-5); }
 .serie-6 { --colore-serie: var(--serie-6); }
+.serie-giallo { --colore-serie: var(--serie-giallo); }
 
 /* ------------------------------------------------------------------ Grafico */
 .grafico { position: relative; width: 100%; overflow: hidden; --colore-banda: var(--danger); }

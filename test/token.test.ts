@@ -88,6 +88,10 @@ test('serie dei grafici su pagina e superfici: almeno 3:1', () => {
   }
 });
 
+test('giallo per categoria su pagina e superfici: almeno 3:1', () => {
+  for (const [nome, tema] of Object.entries(temi)) for (const sfondo of SFONDI) almeno(tema, nome, '--serie-giallo', sfondo, SOGLIA_GRAFICA);
+});
+
 test('serie dei grafici lontane dai colori di stato', () => {
   for (const [nome, tema] of Object.entries(temi)) {
     for (const s of SERIE) {

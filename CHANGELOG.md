@@ -2,11 +2,12 @@
 
 Versioni con tag `vX.Y.Z`. Finché la prima cifra è 0, la cifra centrale cresce quando si toglie o si rinomina qualcosa: ogni voce dice come adeguarsi. L'ultima cifra cresce per correzioni e aggiunte che non rompono nulla.
 
-## v0.1.2: tendine nel tema
+## v0.1.2: tendine nel tema e giallo per i grafici
 
 - Le tendine (`select`) hanno una freccia propria nei colori del tema, al posto di quella del sistema, e un bordo più marcato al passaggio del mouse.
 - Nei browser con le tendine personalizzabili (Chrome ed Edge dalla 135) anche l'elenco aperto segue home-ui: angoli arrotondati, ombra, voce scelta evidenziata con il segno di spunta. Negli altri browser l'elenco resta quello del sistema, nei colori del tema.
-- Nessun cambiamento richiesto alle app: basta aggiornare la copia di `css/`. Le app con uno stile proprio per le tendine possono toglierlo.
+- Nuovo colore `--serie-giallo` (classe `.serie-giallo`, `coloriGrafici().giallo`) per le categorie che il giallo lo richiedono, come la luce: fuori dalla sequenza delle serie, perché è vicino all'ambra degli avvisi.
+- Nessun cambiamento richiesto alle app: basta aggiornare la copia di `css/` (e `js/` per il giallo nei grafici su canvas). Le app con uno stile proprio per le tendine possono toglierlo.
 
 ## v0.1.1: tipi per TypeScript
 
